@@ -286,13 +286,17 @@ curl -X DELETE http://localhost:3000/api/notes/[id]
 
 ---
 
-## 📸 Screenshots
+## 🏗️ Architecture & UI Flow
 
-> [Add screenshots here]
-> - Dashboard with notes list
-> - Create/Edit note form
-> - Search and filter UI
-> - AI assistance dialog
+```mermaid
+flowchart LR
+    User["Authenticated User"] --> Pages["App Router Pages (Dashboard / Archive / Trash / Notes)"]
+    Pages --> Auth["/api/auth/* (JWT Session)"]
+    Pages --> NotesAPI["/api/notes/* (Zod Validation)"]
+    Pages --> AIAPI["/api/ai/* (Assist, Categorize, Summarize)"]
+    NotesAPI --> DB["MongoDB (Mongoose)"]
+    AIAPI --> Groq["Groq LLM API"]
+```
 
 ---
 
@@ -373,6 +377,4 @@ MIT License
 
 ## 🤝 Connect
 
-- 💼 [LinkedIn](your-linkedin-url)
-- 🐙 [GitHub](your-github-url)
-- 🌐 [Portfolio](your-portfolio-url)
+- 🐙 [GitHub — @Vikas-Singh-Dikhit](https://github.com/Vikas-Singh-Dikhit)
